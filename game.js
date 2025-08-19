@@ -1,5 +1,6 @@
 const canvas = document.querySelector('#game');
 const game = canvas.getContext('2d');
+const reinicio = document.querySelector('.comenzar')
 const btUp = document.querySelector('.up')
 const btLeft = document.querySelector('.left')
 const btRigth = document.querySelector('.right')
@@ -163,7 +164,7 @@ function gameWin() {
   } else {
     localStorage.setItem('record_time', timePlayer);
     pResult.innerHTML = 'Primera vez? Muy bien, pero ahora trata de superar tu tiempo :)';
-  }
+  }  
 }
 
 function levelFail() {
@@ -195,6 +196,12 @@ function showTime() {
 
 function showRecord() {
   spanRecord.innerHTML = localStorage.getItem('record_time');
+}
+
+reinicio.addEventListener('click', reiniciarJuego);
+
+function reiniciarJuego() {
+  location.reload()
 }
 
 window.addEventListener('keydown', moveKeyTecla);
